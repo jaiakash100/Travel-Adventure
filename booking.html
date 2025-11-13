@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Adventure - Travel Adventure Explorer</title>
+    <link rel="stylesheet" href="hackathon2.css">
+    <style>
+        /* Booking Page Specific Styles */
+        .booking-hero {
+            background: linear-gradient(lightyellow,wheat), url('london.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            color: rgb(220, 4, 4);
+            position: relative;
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: -80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .booking-form-container {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(247, 1, 177, 0.1);
+        }
+
+        .booking-summary {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(128, 39, 39, 0.2);
+        }
+
+        .amenity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: var(--glass);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .amenity-item:hover {
+            background: var(--accent);
+        }
+
+        .amenity-item.selected {
+            background: var(--accent);
+            color: rgb(255, 255, 255);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .total-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--glass-border);
+        }
+
+        .room-preview {
+            margin-top: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .room-preview img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .room-info {
+            padding: 1rem;
+            background: var(--glass);
+        }
+
+        .feature-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .feature-tag {
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--glass-border);
+            z-index: 1;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step.active .step-number {
+            background: var(--accent);
+            color: white;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .payment-method {
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--accent);
+        }
+
+        .payment-method.selected {
+            border-color: var(--accent);
+            background: rgba(255, 71, 87, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" aria-label="Top Navigation">
+        <div class="nav-inner container">
+            <div class="brand" onclick="window.location.href='hackathin2.html'">
+                <div class="logo">TA</div>
+                <div>
+                    <h3>Travel Adventure</h3>
+                    <div style="font-size:12px;color:var(--muted)">Explore the world</div>
+                </div>
+            </div>
+            <div class="nav-links" role="navigation" aria-label="main">
+                <a href="hackathin2.html">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Hero -->
+    <div class="booking-hero">
+        <div class="booking-container">
+            <h1>Book Your Perfect Getaway</h1>
+            <p class="lead" style="color: brown;">Complete your booking in just a few simple steps</p>
+        </div>
+    </div>
+
+    <!-- Main Booking Content -->
+    <main class="booking-container">
+        <div class="booking-steps">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-title">Details</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-title">Extras</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-title">Payment</div>
+            </div>
+        </div>
+
+        <div class="booking-grid">
+            <!-- Booking Form -->
+            <div class="booking-form-container">
+                <!-- Step 1: Details -->
+                <div class="booking-step" id="stepContent1">
+                    <h2>Travel Details</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="input-label" >Check-in Date</label>
+                            <input type="date" class="input-field" id="checkIn" onchange="updateBooking()" style="background-color: black;">
+                        </div>
+                        <div class="form-group">
+                            <label class="input-label">Check-out Date</label>
+                            <input type="date" class="input-field" id="checkOut" onchange="updateBooking()" style="background-color: black;">
+                        </div>
+                    </div>
+
+                    <div class="form-grid" >
+                        <div class="form-group">
+                            <label class="input-label">Guests</label>
+                            <select class="input-field" id="guests" onchange="updateBooking()" style="background-color: black;">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="input-label">Rooms</label>
+                            <select class="input-field" id="rooms" onchange="updateBooking()" style="background-color: black;">
+                                <option value="1">1 Room</option>
+                                <option value="2">2 Rooms</option>
+                                <option value="3">3 Rooms</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="room-preview">
+                        <img src="mountain2.jpg" alt="Luxury Room" id="roomImage">
+                        <div class="room-info">
+                            <h3>Luxury Ocean View Suite</h3>
+                            <div class="feature-list">
+                                <span class="feature-tag">Ocean View</span>
+                                <span class="feature-tag">King Bed</span>
+                                <span class="feature-tag">Balcony</span>
+                                <span class="feature-tag">Room Service</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn" onclick="nextStep(2)">Continue to Extras</button>
+                </div>
+
+                <!-- Step 2: Extras -->
+                <div class="booking-step" id="stepContent2" style="display: none;">
+                    <h2>Additional Services</h2>
+                    <p>Enhance your stay with these premium services</p>
+
+                    <div class="amenity-grid">
+                        <div class="amenity-item" onclick="toggleAmenity(this)" data-price="2499">
+                            <span>🚗</span>
+                            <span>Airport Transfer</span>
+                        </div>
+                        <div class="amenity-item" onclick="toggleAmenity(this)" data-price="3999">
+                            <span>🍽️</span>
+                            <span>Breakfast Package</span>
+                        </div>
+                        <div class="amenity-item" onclick="toggleAmenity(this)" data-price="5999">
+                            <span>💆</span>
+                            <span>Spa Package</span>
+                        </div>
+                        <div class="amenity-item" onclick="toggleAmenity(this)" data-price="4999">
+                            <span>🏊</span>
+                            <span>Pool Access</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <button class="ghost" onclick="previousStep(1)">Back</button>
+                        <button class="btn" onclick="nextStep(3)">Continue to Payment</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment -->
+                <div class="booking-step" id="stepContent3" style="display: none;">
+                    <h2>Payment Details</h2>
+                    <p>Choose your preferred payment method</p>
+
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPayment(this)">
+                            <span style="font-size: 24px;">💳</span>
+                            <div>Credit Card</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment(this)">
+                            <span style="font-size: 24px;">🏦</span>
+                            <div>Bank Transfer</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment(this)">
+                            <span style="font-size: 24px;">📱</span>
+                            <div>Digital Wallet</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label class="input-label">Card Number</label>
+                        <input type="text" class="input-field" placeholder="**** **** **** ****">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="input-label">Expiry Date</label>
+                            <input type="text" class="input-field" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label class="input-label">CVV</label>
+                            <input type="text" class="input-field" placeholder="***">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <button class="ghost" onclick="previousStep(2)">Back</button>
+                        <button class="btn" onclick="completeBooking()">Complete Booking</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary -->
+            <div class="booking-summary">
+                <h3>Booking Summary</h3>
+                <div class="price-row">
+                    <span>Room Rate (per night)</span>
+                    <span id="ratePerNight">₹8,999</span>
+                </div>
+                <div class="price-row">
+                    <span>Number of Nights</span>
+                    <span id="numberOfNights">0</span>
+                </div>
+                <div class="price-row">
+                    <span>Room Total</span>
+                    <span id="roomTotal">₹0</span>
+                </div>
+                <div class="price-row">
+                    <span>Additional Services</span>
+                    <span id="extraServices">₹0</span>
+                </div>
+                <div class="price-row">
+                    <span>GST & Taxes (18%)</span>
+                    <span id="taxesFees">₹0</span>
+                </div>
+                <div class="total-price">
+                    <div style="color: var(--muted)">Total Amount</div>
+                    <div id="totalPrice">₹0</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize booking state
+        const bookingState = {
+            checkIn: null,
+            checkOut: null,
+            guests: 1,
+            rooms: 1,
+            amenities: [],
+            paymentMethod: null,
+            baseRate: 8999 // Base rate in INR
+        };
+
+        // Set minimum dates for check-in/check-out
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            const checkIn = document.getElementById('checkIn');
+            const checkOut = document.getElementById('checkOut');
+            
+            checkIn.min = today;
+            checkOut.min = today;
+            
+            // Add event listener to update checkout min date when checkin changes
+            checkIn.addEventListener('change', function() {
+                checkOut.min = this.value;
+                if (checkOut.value && checkOut.value < this.value) {
+                    checkOut.value = this.value;
+                }
+                updateBooking();
+            });
+        };
+
+        // Update booking calculations
+        function updateBooking() {
+            const checkIn = new Date(document.getElementById('checkIn').value);
+            const checkOut = new Date(document.getElementById('checkOut').value);
+            const rooms = parseInt(document.getElementById('rooms').value);
+            
+            if (checkIn && checkOut && checkOut > checkIn) {
+                const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+                const roomTotal = nights * bookingState.baseRate * rooms;
+                const extraServices = calculateExtraServices();
+                const subtotal = roomTotal + extraServices;
+                const taxes = subtotal * 0.18; // Updated to Indian GST rate of 18%
+                const total = subtotal + taxes;
+
+                // Format numbers to Indian currency format
+                const formatIndianCurrency = (number) => {
+                    return new Intl.NumberFormat('en-IN', {
+                        maximumFractionDigits: 2,
+                        minimumFractionDigits: 2
+                    }).format(number);
+                };
+
+                document.getElementById('ratePerNight').textContent = `₹${formatIndianCurrency(bookingState.baseRate)}`;
+                document.getElementById('numberOfNights').textContent = nights;
+                document.getElementById('roomTotal').textContent = `₹${formatIndianCurrency(roomTotal)}`;
+                document.getElementById('extraServices').textContent = `₹${formatIndianCurrency(extraServices)}`;
+                document.getElementById('taxesFees').textContent = `₹${formatIndianCurrency(taxes)}`;
+                document.getElementById('totalPrice').textContent = `₹${formatIndianCurrency(total)}`;
+            }
+        }
+
+        // Handle amenity selection
+        function toggleAmenity(element) {
+            element.classList.toggle('selected');
+            updateBooking();
+        }
+
+        function calculateExtraServices() {
+            let total = 0;
+            document.querySelectorAll('.amenity-item.selected').forEach(item => {
+                total += parseInt(item.dataset.price);
+            });
+            return total;
+        }
+
+        // Handle payment method selection
+        function selectPayment(element) {
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            bookingState.paymentMethod = element.querySelector('div').textContent;
+        }
+
+        // Navigation between steps
+        function nextStep(step) {
+            // Validate current step
+            if (step === 2) {
+                if (!validateDetails()) return;
+            }
+            if (step === 3) {
+                if (!validateExtras()) return;
+            }
+
+            // Update UI
+            document.querySelectorAll('.booking-step').forEach(s => s.style.display = 'none');
+            document.getElementById(`stepContent${step}`).style.display = 'block';
+            
+            // Update steps indication
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${step}`).classList.add('active');
+        }
+
+        function previousStep(step) {
+            document.querySelectorAll('.booking-step').forEach(s => s.style.display = 'none');
+            document.getElementById(`stepContent${step}`).style.display = 'block';
+            
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${step}`).classList.add('active');
+        }
+
+        // Validation functions
+        function validateDetails() {
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            
+            if (!checkIn || !checkOut) {
+                alert('Please select both check-in and check-out dates');
+                return false;
+            }
+            
+            if (new Date(checkOut) <= new Date(checkIn)) {
+                alert('Check-out date must be after check-in date');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function validateExtras() {
+            return true; // Extras are optional
+        }
+
+        // Complete booking
+        function completeBooking() {
+            const paymentMethods = document.querySelectorAll('.payment-method.selected');
+            if (paymentMethods.length === 0) {
+                alert('Please select a payment method');
+                return;
+            }
+
+            // Simulate payment processing
+            const loadingOverlay = document.createElement('div');
+            loadingOverlay.style.position = 'fixed';
+            loadingOverlay.style.top = '0';
+            loadingOverlay.style.left = '0';
+            loadingOverlay.style.width = '100%';
+            loadingOverlay.style.height = '100%';
+            loadingOverlay.style.background = 'rgba(0,0,0,0.8)';
+            loadingOverlay.style.display = 'flex';
+            loadingOverlay.style.alignItems = 'center';
+            loadingOverlay.style.justifyContent = 'center';
+            loadingOverlay.style.zIndex = '9999';
+            loadingOverlay.innerHTML = '<div style="color:white;font-size:1.2rem">Processing your booking...</div>';
+            document.body.appendChild(loadingOverlay);
+
+            setTimeout(() => {
+                document.body.removeChild(loadingOverlay);
+                alert('Booking confirmed! A confirmation email will be sent shortly.');
+                window.location.href = 'hackathin2.html';
+            }, 2000);
+        }
+
+        // Add room image carousel functionality
+        const roomImages = ['beach1.jpg', 'beach2.jpg', 'beach3.jpg'];
+        let currentImageIndex = 0;
+
+        setInterval(() => {
+            currentImageIndex = (currentImageIndex + 1) % roomImages.length;
+            const img = document.getElementById('roomImage');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = roomImages[currentImageIndex];
+                img.style.opacity = '1';
+            }, 500);
+        }, 5000);
+    </script>
+</body>
+</html>

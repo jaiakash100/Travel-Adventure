@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel adventure Login Page</title>
+  <style>
+    body {
+      background: #f0f2f5;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;}
+  </style>
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Sign in — Travel Adventure</title>
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="hackathon2.css">
+        <style>
+          :root{
+            --glass: rgba(255,255,255,0.04);
+            --glass-border: rgba(255,255,255,0.06);
+            --accent: #ff4757;
+            --muted: #9aa6b2;
+            --bg-grad: linear-gradient(135deg,#0f1724 0%, #02111b 100%);
+          }
+
+        html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+        body{background:linear-gradient(rgba(4,10,20,0.6), rgba(4,10,20,0.6)), url('back2.jpg') center/cover no-repeat fixed; color:#e6eef8;display:flex;align-items:center;justify-content:center}
+
+          .card{
+            width: 980px;
+            max-width: calc(100% - 32px);
+            display:grid;
+            grid-template-columns: 1fr 420px;
+            gap: 1rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+            border-radius: 14px;
+            overflow:hidden;
+            box-shadow: 0 10px 30px rgba(2,8,23,0.6);
+            border: 1px solid rgba(255,255,255,0.04);
+            backdrop-filter: blur(6px) saturate(120%);
+          }
+
+          .brand-panel{padding:36px;background-image:linear-gradient(180deg, rgba(0,0,0,0.15), transparent);display:flex;flex-direction:column;justify-content:space-between}
+          .brand-top{display:flex;gap:16px;align-items:center}
+          .logo{width:64px;height:64px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+          .brand-info h1{margin:0;font-size:20px}
+          .brand-info p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+          .promo{margin-top:22px;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,71,87,0.06), rgba(255,255,255,0.02));border:1px solid rgba(255,71,87,0.06)}
+          .promo b{color:var(--accent)}
+
+        .hero-illustration{margin-top:18px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+        .hero-illustration img{width:100%;height:220px;object-fit:cover;display:block;opacity:0.95}
+
+          .form-panel{padding:28px 32px;display:flex;flex-direction:column;gap:12px}
+          .form-panel h2{margin:0 0 6px 0}
+          .form-panel p.lead{margin:0;color:var(--muted);font-size:14px}
+
+          .form-row{display:flex;gap:10px}
+          .input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:inherit;font-size:15px}
+          .input:focus{outline:none;box-shadow:0 6px 18px rgba(0,0,0,0.45) inset;border-color:var(--accent)}
+
+          .field{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+          .field label{font-size:13px;color:var(--muted)}
+          .row-actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+
+          .btn{background:var(--accent);color:white;padding:12px 14px;border-radius:10px;border:0;font-weight:600;cursor:pointer}
+          .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+          .social-row{display:flex;gap:10px;margin-top:10px}
+          .social{flex:1;padding:10px;border-radius:10px;display:flex;align-items:center;gap:8px;justify-content:center;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+
+          .small{font-size:13px;color:var(--muted)}
+          .muted{color:var(--muted)}
+
+          .toggle-pass{display:inline-flex;align-items:center;gap:8px;color:var(--muted);cursor:pointer}
+
+          .links{display:flex;gap:8px;align-items:center}
+
+          .footer-small{margin-top:18px;color:var(--muted);font-size:13px}
+
+          @media (max-width:980px){
+            .card{grid-template-columns:1fr}
+            .brand-panel{order:2}
+          }
+        </style>
+      </head>
+      <body>
+        <div class="card" role="main">
+          <div class="brand-panel" aria-hidden="false">
+            <div>
+              <div class="brand-top">
+                <div class="logo">TA</div>
+                <div class="brand-info">
+                  <h1>Travel Adventure</h1>
+                  <p>Explore, discover, and book your next trip</p>
+                </div>
+              </div>
+
+              <div class="promo">
+                <div style="font-size:14px">Sign in for <b>exclusive deals</b> and fast checkout.</div>
+                <div style="margin-top:8px;color:var(--muted);font-size:13px">Secure, fast and travel-ready.</div>
+              </div>
+
+              <div class="hero-illustration">
+                <img src="back.jpg" alt="scenic" />
+              </div>
+            </div>
+
+            <div class="footer-small">By continuing you agree to our <a href="#" style="color:var(--accent)">Terms</a> and <a href="#" style="color:var(--accent)">Privacy</a>.</div>
+          </div>
+
+          <div class="form-panel" aria-labelledby="signinTitle">
+            <div>
+              <h2 id="signinTitle">Welcome back</h2>
+              <p class="lead">Sign in to continue to Travel Adventure</p>
+            </div>
+
+            <div class="social-row" aria-hidden="false">
+              <div class="social" onclick="socialSign('google')"> 
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 1px 0 rgba(0,0,0,0.2))"><path d="M21.35 11.1H12v2.8h5.35c-.45 1.9-1.9 3.5-3.6 4.3v3h5.8c3.4-3.1 5.2-8 4.35-13.5z" fill="#4285F4"/></svg>
+                <div class="small">Sign in with Google</div>
+              </div>
+              <div class="social" onclick="socialSign('facebook')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 12.1C22 6.59 17.52 2.1 12 2.1S2 6.59 2 12.1c0 5 3.66 9.14 8.44 9.98v-7.06H8.1v-2.92h2.34V9.6c0-2.31 1.37-3.6 3.48-3.6.99 0 2.02.18 2.02.18v2.22h-1.13c-1.12 0-1.47.7-1.47 1.42v1.7h2.5l-.4 2.92h-2.1v7.06C18.34 21.24 22 17.13 22 12.1z" fill="#1877F2"/></svg>
+                <div class="small">Sign in with Facebook</div>
+              </div>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" class="input" placeholder="you@example.com" required />
+              </div>
+
+              <div class="field">
+                <label for="password">Password</label>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <input id="password" name="password" type="password" class="input" placeholder="••••••••" required />
+                  <button type="button" class="btn ghost" onclick="togglePassword()" aria-label="Show password">Show</button>
+                </div>
+              </div>
+
+              <div class="row-actions">
+                <div class="links"><label><input type="checkbox" id="remember"/> Remember me</label></div>
+                <a href="signin.html" style="color:var(--accent);text-decoration:none;font-size:14px">Create account</a>
+              </div>
+
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button type="submit" class="btn">Sign in</button>
+                <button type="button" class="btn ghost" onclick="guestLogin()">Continue as Guest</button>
+              </div>
+
+              <div id="formMessage" style="margin-top:12px;display:none;color:#ffdede;background:rgba(255,71,87,0.06);padding:8px;border-radius:8px"></div>
+
+              <div class="footer-small">Need help? <a href="#" style="color:var(--accent)">Contact support</a></div>
+            </form>
+          </div>
+        </div>
+
+        <script>
+          // Basic interactions: toggle password, handle demo login, social sign
+          function togglePassword(){
+            const p = document.getElementById('password');
+            const btn = event.currentTarget || this;
+            if(p.type === 'password'){ p.type = 'text'; btn.textContent = 'Hide'; } else { p.type = 'password'; btn.textContent = 'Show'; }
+          }
+
+          function showMessage(msg, isError){
+            const el = document.getElementById('formMessage');
+            el.style.display = 'block';
+            el.style.color = isError ? '#ffdede' : '#dff7e6';
+            el.style.background = isError ? 'rgba(255,71,87,0.06)' : 'rgba(24,255,136,0.04)';
+            el.textContent = msg;
+            setTimeout(()=> el.style.display = 'none', 5000);
+          }
+
+          function handleLogin(e){
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const remember = document.getElementById('remember').checked;
+
+            if(!email || !password){ showMessage('Please enter both email and password', true); return; }
+            if(password.length < 6){ showMessage('Password must be at least 6 characters', true); return; }
+
+            // Simulate login and store demo user in localStorage
+            const user = { email, name: email.split('@')[0] };
+            if(remember) localStorage.setItem('ta_user', JSON.stringify(user));
+
+            showMessage('Signed in — redirecting...');
+            setTimeout(()=> window.location.href = 'hackathin2.html', 900);
+          }
+
+          function guestLogin(){
+            localStorage.removeItem('ta_user');
+            showMessage('Continuing as guest — redirecting...', false);
+            setTimeout(()=> window.location.href = 'hackathin2.html', 700);
+          }
+
+          function socialSign(provider){
+            showMessage('Social sign-in ('+provider+') is a demo in this prototype. Redirecting...');
+            setTimeout(()=> window.location.href = 'hackathin2.html', 900);
+          }
+
+          // small enhancement: prefill from localStorage
+          (function(){
+            try{
+              const u = JSON.parse(localStorage.getItem('ta_user'));
+              if(u && u.email) document.getElementById('email').value = u.email;
+            }catch(e){}
+          })();
+        </script>
+      </body>
+      </html>

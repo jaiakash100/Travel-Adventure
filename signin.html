@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Travel explorer Signup Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Create account — Travel Adventure</title>
+        <link rel="stylesheet" href="hackathon2.css">
+        <style>
+            :root{ --accent:#ff4757; --muted:#9aa6b2; --glass: rgba(255,255,255,0.03); --glass-border: rgba(255,255,255,0.04)}
+            *{box-sizing:border-box}
+            body{margin:0;min-height:100vh;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#eaf3ff;background:linear-gradient(rgba(5,10,15,0.55), rgba(5,10,15,0.55)), url('download (1).jpg') center/cover fixed no-repeat;display:flex;align-items:center;justify-content:center}
+
+            .signup-card{width:980px;max-width:calc(100% - 32px);display:grid;grid-template-columns:420px 1fr;border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+            .left{padding:28px;background:linear-gradient(180deg, rgba(0,0,0,0.12), transparent);display:flex;flex-direction:column;gap:16px}
+            .logo{width:56px;height:56px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+            .left h3{margin:0}
+            .promo{margin-top:8px;padding:12px;border-radius:8px;background:linear-gradient(90deg, rgba(255,71,87,0.05), rgba(255,255,255,0.02));border:1px solid rgba(255,71,87,0.04);font-size:14px}
+            .ill{margin-top:12px;border-radius:8px;overflow:hidden}
+            .ill img{width:100%;height:220px;object-fit:cover;display:block;opacity:0.96}
+
+            .right{padding:28px;display:flex;flex-direction:column;gap:12px}
+            h2{margin:0}
+            .lead{color:var(--muted);margin:0}
+
+            .field{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+            .input{padding:12px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:inherit}
+            .input:focus{outline:none;box-shadow:0 8px 26px rgba(0,0,0,0.45) inset;border-color:var(--accent)}
+
+            .row{display:flex;gap:10px}
+            .btn{background:var(--accent);color:white;padding:12px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+            .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+            .pw-strength{height:8px;border-radius:8px;background:rgba(255,255,255,0.04);overflow:hidden}
+            .pw-bar{height:100%;width:0;background:linear-gradient(90deg,#ff9a8b,#ff4757)}
+
+            .help{font-size:13px;color:var(--muted)}
+
+            @media (max-width:900px){.signup-card{grid-template-columns:1fr}.left{order:2}}
+        </style>
+    </head>
+    <body>
+        <div class="signup-card" role="main">
+            <aside class="left" aria-hidden="false">
+                <div style="display:flex;align-items:center;gap:12px">
+                    <div class="logo">TA</div>
+                    <div>
+                        <h3>Travel Adventure</h3>
+                        <div class="help">Create your account to unlock exclusive offers</div>
+                    </div>
+                </div>
+
+                <div class="promo"><strong>Early-bird</strong> deals for new users • Instant booking & easy cancellations</div>
+
+                <div class="ill"><img src="london.jpg" alt="scenic"/></div>
+
+                <div class="help">By creating an account you agree to our <a href="#" style="color:var(--accent)">Terms</a> and <a href="#" style="color:var(--accent)">Privacy</a>.</div>
+            </aside>
+
+            <section class="right">
+                <div>
+                    <h2>Create an account</h2>
+                    <p class="lead">Quick and secure sign up — it only takes a minute.</p>
+                </div>
+
+                <div style="display:flex;gap:10px">
+                    <button class="btn" onclick="socialSign('google')">Sign up with Google</button>
+                    <button class="btn ghost" onclick="socialSign('facebook')">Sign up with Facebook</button>
+                </div>
+
+                <form id="signupForm" onsubmit="handleSignup(event)" novalidate>
+                    <div class="field">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" class="input" type="text" placeholder="Your full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" class="input" type="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <input id="password" name="password" class="input" type="password" placeholder="Create a strong password" required oninput="updateStrength()">
+                            <button type="button" class="btn ghost" onclick="togglePassword(this)">Show</button>
+                        </div>
+                        <div class="pw-strength" aria-hidden="true"><div id="pwBar" class="pw-bar"></div></div>
+                        <div class="help" id="pwHelp">Use at least 8 characters, mix letters and numbers.</div>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirm">Confirm password</label>
+                        <input id="confirm" name="confirm" class="input" type="password" placeholder="Re-type password" required>
+                    </div>
+
+                    <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+                        <button type="submit" class="btn">Create account</button>
+                        <a href="login.html" class="btn ghost" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">Already have an account</a>
+                    </div>
+
+                    <div id="msg" style="margin-top:12px;display:none;padding:10px;border-radius:8px"></div>
+                </form>
+            </section>
+        </div>
+
+        <script>
+            function socialSign(p){ showMsg('Social sign-up ('+p+') is demo — redirecting...', false); setTimeout(()=> location.href='hackathin2.html',800); }
+
+            function togglePassword(btn){ const p=document.getElementById('password'); if(p.type==='password'){p.type='text';btn.textContent='Hide'}else{p.type='password';btn.textContent='Show'}}
+
+            function updateStrength(){ const v=document.getElementById('password').value; const bar=document.getElementById('pwBar'); let score=0; if(v.length>=8) score+=1; if(/[A-Z]/.test(v)) score+=1; if(/[0-9]/.test(v)) score+=1; if(/[^A-Za-z0-9]/.test(v)) score+=1; const pct=(score/4)*100; bar.style.width=pct+'%'; if(pct<50) bar.style.background='linear-gradient(90deg,#ff9a8b,#ff4757)'; else if(pct<80) bar.style.background='linear-gradient(90deg,#ffd166,#ff8c42)'; else bar.style.background='linear-gradient(90deg,#7be495,#2ecc71)'}
+
+            function showMsg(t,err){ const el=document.getElementById('msg'); el.style.display='block'; el.style.background=err?'rgba(255,71,87,0.06)':'rgba(24,255,136,0.04)'; el.style.color=err?'#ffdede':'#dff7e6'; el.textContent=t; setTimeout(()=>el.style.display='none',5000); }
+
+            function handleSignup(e){ e.preventDefault(); const name=document.getElementById('name').value.trim(); const email=document.getElementById('email').value.trim(); const pw=document.getElementById('password').value; const conf=document.getElementById('confirm').value; if(!name||!email||!pw||!conf){ showMsg('Please fill all fields', true); return } if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showMsg('Please enter a valid email', true); return } if(pw.length<8){ showMsg('Password must be at least 8 characters', true); return } if(pw!==conf){ showMsg('Passwords do not match', true); return } // demo save
+                const user={name,email,ts:Date.now()}; localStorage.setItem('ta_user', JSON.stringify(user)); showMsg('Account created — redirecting...'); setTimeout(()=> location.href='hackathin2.html',900);
+            }
+        </script>
+    </body>
+    </html>

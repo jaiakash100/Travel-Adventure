@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Travel Adventure Explorer </title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="hackathon2.css" />
+<script src="hackathon1.js" defer></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Top Navigation">
+  <div class="nav-inner container">
+    <div class="brand" onclick="scrollToSection('home')">
+      <div class="logo">TA</div>
+      <div>
+        <h3>Travel Adventure</h3>
+        <div style="font-size:12px;color:var(--muted)">Explorer the world</div>
+      </div>
+    </div>
+
+    <div class="nav-links" role="navigation" aria-label="main">
+      <a href="#home" onclick="scrollToSection('home')">Home</a>
+      <a href="#about" onclick="scrollToSection('about')">About</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+      <a href="login.html" id="loginBtn" onclick="openLogin()">login</a>
+    </div>
+
+    <div class="search-wrap" role="search" title="Search destinations">
+      <input id="search" placeholder="Search destinations or tags..." aria-label="Search destinations" />
+      <button class="ghost" id="clearSearch" title="Clear">✕</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="ghost" id="themeToggle" title="Toggle theme">🌗</button>
+      <div class="nav-links" role="navigation" aria-label="main"style="color:red; font-weight: bold; margin-left: 20px;background-color: ">
+        <a href="booking.html" onclick="scrollToSection('destinations')">book now!</a>
+     </div>
+
+      
+      
+    </div>
+     
+  </div>
+  
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+<header id="home" class="hero" role="banner" aria-label="hero section">
+  <div class="hero-grid container">
+    <div class="hero-title">
+      <div class="eyebrow">Create • Explore • Decide</div>
+      <h1>Discover your next getaway.</h1>
+      <p class="lead">Inspire your wanderlust with curated,destinations, personalized quizzes, and seamless trip planning.</p>
+
+      <div class="hero-cta" style="margin-top:18px">
+        <button class="btn" onclick="scrollToSection('destinations')">Explore Destinations</button>
+        <button class="ghost" onclick="window.location.href='quiz.html'">Take Quiz</button>
+      
+      </div>
+
+      <div style="margin-top:20px;color:var(--muted);font-size:0.95rem">
+        <span class="pill">our idea</span>
+        <span style="margin-left:8px;color:var(--muted)">• Built with passion</span><br><br>
+         <span class="pill">our motive</span>
+        <span style="margin-left:8px;color:var(--muted)">• make your dreams fly higher</span><br><br>
+         <span class="pill">our mantra</span>
+        <span style="margin-left:8px;color:var(--muted)">• hardwork-patience-deligence</span><br><br>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-hidden="false">
+      <div class="mini-carousel carousel" id="heroCarousel" style="height:240px">
+        <div class="carousel-track" id="heroTrack">
+          <div class="carousel-slide"><img src="beach1.jpg"width=380px></div>
+          <div class="carousel-slide"><img src="mounntain1.jpg"width=380px alt="mountain"></div>
+          <div class="carousel-slide"><img src="city1.jpg"width=380px alt="city"></div>
+        </div>
+      </div>
+      <div class="carousel-controls" style="margin-top:12px">
+        <div class="dot active" data-dot="0"></div>
+        <div class="dot" data-dot="1"></div>
+        <div class="dot" data-dot="2"></div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="aboutTitle">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-title">About our Webpage:</div>
+        <div style="color:var(--muted);margin-top:8px">Our TravelAdventure website has everything you want so need not to worry we will take care of your journey</div>
+      </div>
+      <div class="filters">
+        <div class="tags">
+          <div class="tag" onclick="showFeature('travel')">travel</div>
+          <div class="tag" onclick="showFeature('adventure')">adventure</div>
+          <div class="tag" onclick="showFeature('relax')">relax</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start">
+      <div style="color:var(--muted);line-height:1.6">
+        <p><strong>Why you choose TravelAdventure:</strong></p>
+        <ul style="margin-left:18px;color:var(--muted)">
+          <li>You can book your decide your holidays on anywhere</li>
+          <li>it's the cheapest and easiest way to travel around the globe</li>
+          <li>makes your holiday 100 times better than any other app</li>
+        </ul>
+        <p style="margin-top:6px">Ready to embark on your next adventure? Dive in and explore the world with us!feel heaven by just visiting our page!</p>
+      </div>
+      <aside style="background:var(--glass);padding:14px;border-radius:12px;border:1px solid var(--glass-border)">
+        <div style="font-weight:700">our responsibilities</div>
+        <div style="color:var(--muted);margin-top:8px">
+          <div>• Make you feel safer and luxurious </div>
+          <div>• Provide best service that noboby accomplished</div>
+          <div>• Make your journey feel memorable</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<!-- DESTINATIONS -->
+ 
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations" aria-label="destinations">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">Destinations</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="color:var(--muted)">Filter by</div>
+        <div class="tags" id="tagList"></div>
+      </div>
+    </div>
+
+    <div id="cardsWrap" class="cards-grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<section id="contact" class="footer-section">
+  <div class="container">
+    <div class="footer-content">
+      <!-- Company Info -->
+      <div class="footer-col">
+        <h3>Travel Adventure</h3>
+        <p>Making your travel dreams come true since 2025.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="phone-icon">📞</i>
+            <span>+1 (555) 123-4567</span>
+          </div>
+          <div class="contact-item">
+            <i class="email-icon">✉️</i>
+            <span>info@traveladventure.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="location-icon">📍</i>
+            <span>123 Explorer Street, Adventure City</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="quiz.html">Travel Quiz</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="footer-col">
+        <h4>Connect With Us</h4>
+        <div class="social-links" id="socialLinks">
+          <a class="social-icon" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5 6.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="sr-only">Instagram</span>
+          </a>
+          <a class="social-icon" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 2h-3a4 4 0 00-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 011-1h3V2z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="sr-only">Facebook</span>
+          </a>
+          <a class="social-icon" href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012 7v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="sr-only">Twitter</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe for travel tips and exclusive offers!</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer container">
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Travel Adventure • Built with ❤️ for your convenience.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+<!-- Login Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal" role="document" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">Sign in / Create account</h3>
+    <div class="form-row">
+      <label class="small">Email</label>
+      <input class="input" id="emailInput" placeholder="you@example.com" type="email" />
+    </div>
+    <div class="form-row">
+      <label class="small">Name</label>
+      <input class="input" id="nameInput" placeholder="Your full name" />
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="ghost" onclick="closeLogin()">Cancel</button>
+      <button class="btn" onclick="submitLogin()">Save</button>
+    </div>
+    <div style="margin-top:10px;color:var(--muted);font-size:12px">This demo stores name/email in localStorage only for demonstration.</div>
+  </div>
+</div>
+
+<canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+<!-- Footer helper script: minimal newsletter handler and year update -->
+<script>
+  // set current year
+  (function(){
+    const y = document.getElementById('year');
+    if(y) y.textContent = new Date().getFullYear();
+  })();
+
+  // newsletter
+  (function(){
+    const form = document.getElementById('newsletterForm');
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      if(!input) return;
+      const email = input.value.trim();
+      if(!email) { alert('Please enter a valid email'); return; }
+      alert('Thanks — we\'ll send updates to ' + email);
+      form.reset();
+    });
+  })();
+</script>
+<script>
+/* =========================
+   Demo Data & App State
+   ========================= */
+const destinations = [
+  {
+    id: 'beach-paradise',
+    title: 'Beach Paradise',
+    tags: ['beach','sun','relax'],
+    desc: 'White sands, turquoise water, perfect sunsets and chill vibes.',
+    images: ['download.jpg','beach2.jpg','beach3.jpg'],
+    mood: {beach:2, mountain:0, city:0}
+  },
+  {
+    id: 'mountain-escape',
+    title: 'Mountain Escape',
+    tags: ['mountain','hike','adventure'],
+    desc: 'Snow-capped peaks, clear air and thrilling trails for hikers.',
+    images: ['download (1).jpg','mountain2.jpg','mountain3.jpg'],
+    mood: {beach:0, mountain:2, city:0}
+  },
+  {
+    id: 'city-explorer',
+    title: 'City Explorer',
+    tags: ['city','culture','food'],
+    desc: 'Vibrant nightlife, museums, and culinary adventures.',
+    images: ['london.jpg','paris.jpg','new york.jpg'],
+    mood: {beach:0, mountain:0, city:2}
+  },
+  {
+    id: 'tropical-adventure',
+    title: 'Tropical Adventure',
+    tags: ['tropical','jungle','waterfall'],
+    desc: 'Adventures in jungles, waterfalls and exotic wildlife.',
+    images: ['tro1.jpg','tro2.jpg','tro3.jpg'],
+    mood: {beach:1, mountain:1, city:0}
+  },
+  {
+    id: 'desert-dunes',
+    title: 'Desert Dunes',
+    tags: ['desert','stars','camp'],
+    desc: 'Golden dunes, night skies, and serene camp experiences.',
+    images: ['desert1.jpg','desert2.jpg','desert3.jpg'],
+    mood: {beach:0, mountain:1, city:0}
+  },
+  {
+    id: 'historic-getaway',
+    title: 'Historic Getaway',
+    tags: ['history','heritage','culture'],
+    desc: 'Old towns, heritage sites and slow cultural exploration.',
+    images: ['his1.jpg','his2.jpg','his3.jpg'],
+    mood: {beach:0, mountain:0, city:1}
+  }
+];
+let filteredDestinations = [...destinations];
+let currentUser = null;
+
+/* =========================
+   Utils & Init
+   ========================= */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// load user if exists
+if(localStorage.getItem('ta_user')){
+  currentUser = JSON.parse(localStorage.getItem('ta_user'));
+  document.getElementById('loginBtn').textContent = (currentUser.name || 'Account');
+  document.getElementById('loginBtn').classList.remove('btn');
+  document.getElementById('loginBtn').classList.add('ghost');
+}
+
+/* =========================
+   NAV / THEME / SEARCH
+   ========================= */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', ()=>{
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  document.documentElement.setAttribute('data-theme', light ? '' : 'light');
+});
+
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  filterDestinations(q);
+});
+document.getElementById('clearSearch').addEventListener('click', ()=>{
+  searchInput.value = '';
+  filterDestinations('');
+});
+
+/* =========================
+   Destination Rendering
+   ========================= */
+const cardsWrap = document.getElementById('cardsWrap');
+const tagList = document.getElementById('tagList');
+
+function renderTags(){
+  const tags = new Set();
+  destinations.forEach(d=>d.tags.forEach(t=>tags.add(t)));
+  tagList.innerHTML = '';
+  Array.from(tags).sort().forEach(tag=>{
+    const el = document.createElement('div');
+    el.className = 'tag';
+    el.textContent = tag;
+    el.onclick = ()=> {
+      const active = el.classList.contains('active');
+      document.querySelectorAll('.tag').forEach(t=>t.classList.remove('active'));
+      if(!active){
+        el.classList.add('active');
+        filterDestinations(tag);
+        searchInput.value = '';
+      } else {
+        filterDestinations('');
+      }
+    };
+    tagList.appendChild(el);
+  });
+}
+
+function createCardHTML(d){
+  // Card with flip front/back and small internal carousel
+  const container = document.createElement('div');
+  container.className = 'card flip';
+  container.innerHTML = `
+    <div class="flip-inner" tabindex="0" aria-labelledby="${d.id}-title">
+      <div class="flip-front">
+        <div class="inner">
+          <div class="img-wrap carousel" style="height:180px">
+            <div class="carousel-track">${d.images.map(src=>`<div class="carousel-slide"><img src="${src}" alt="${d.title}"></div>`).join('')}</div>
+          </div>
+          <div>
+            <div class="meta"><div class="title" id="${d.id}-title">${d.title}</div><div class="pill">${d.tags[0]}</div></div>
+            <div class="desc">${d.desc}</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-back" style="background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.1))">
+        <div style="font-weight:700;font-size:1.05rem">${d.title}</div>
+        <div style="color:var(--muted);margin-top:8px">${d.desc}</div>
+        <div style="margin-top:auto;display:flex;gap:8px;align-items:center">
+          <button class="btn" onclick="openDetail('${d.id}')">View</button>
+          <button class="ghost" onclick="saveCompare('${d.id}')">Save</button>
+        </div>
+      </div>
+    </div>
+  `;
+  return container;
+}
+
+function renderCards(list){
+  cardsWrap.innerHTML = '';
+  list.forEach(d=>{
+    cardsWrap.appendChild(createCardHTML(d));
+  });
+  // initialize small carousels inside each card
+  document.querySelectorAll('.card .carousel-track').forEach(track=>{
+    // simple auto-slide every 2.5s
+    let idx = 0;
+    const slides = track.children.length;
+    setInterval(()=> {
+      idx = (idx + 1) % slides;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+    }, 2800 + Math.floor(Math.random()*800));
+  });
+}
+
+function filterDestinations(query){
+  if(!query) { filteredDestinations = [...destinations]; renderCards(filteredDestinations); return; }
+  const q = query.toLowerCase();
+  filteredDestinations = destinations.filter(d=>{
+    const inTitle = d.title.toLowerCase().includes(q);
+    const inTags = d.tags.some(t=>t.includes(q));
+    const inDesc = d.desc.toLowerCase().includes(q);
+    return inTitle || inTags || inDesc;
+  });
+  renderCards(filteredDestinations);
+}
+
+// initial
+renderTags();
+renderCards(destinations);
+
+/* =========================
+   Small Hero Carousel
+   ========================= */
+const heroTrack = document.getElementById('heroTrack');
+const heroDots = document.querySelectorAll('.dot');
+let heroIdx = 0;
+function updateHero(){
+  heroTrack.style.transform = `translateX(-${heroIdx*100}%)`;
+  heroDots.forEach(d=>d.classList.remove('active'));
+  heroDots[heroIdx].classList.add('active');
+}
+heroDots.forEach(dot=>{
+  dot.addEventListener('click', ()=> {
+    heroIdx = Number(dot.dataset.dot);
+    updateHero();
+  });
+});
+setInterval(()=> { heroIdx = (heroIdx+1) % 3; updateHero(); }, 3500);
+
+/* =========================
+   DETAIL & SAVE (simple)
+   ========================= */
+function openDetail(id){
+  const d = destinations.find(x=>x.id===id);
+  if(!d) return alert('Not found');
+  const html = `
+    <div style="padding:12px">
+      <h3>${d.title}</h3>
+      <div style="color:var(--muted);margin-top:8px">${d.desc}</div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        ${d.tags.map(t=>`<div class="pill">${t}</div>`).join('')}
+      </div>
+    </div>`;
+  // simple modal-like alert
+  alert(`${d.title}\n\n${d.desc}\n\nTags: ${d.tags.join(', ')}`);
+}
+function saveCompare(id){
+  const list = JSON.parse(localStorage.getItem('ta_saved') || '[]');
+  if(!list.includes(id)) list.push(id);
+  localStorage.setItem('ta_saved', JSON.stringify(list));
+  alert('Saved to local demo list.');
+}
+
+/* =========================
+   QUIZ: questions & algorithm
+   ========================= */
+const quizQuestions = [
+  {q:'Which scenery excites you most?', opts:[{t:'Beach',v:{beach:2}},{t:'Mountains',v:{mountain:2}},{t:'City life',v:{city:2}}]},
+  {q:'Pick a must-have on vacation', opts:[{t:'Sun & sea',v:{beach:2}},{t:'Hiking trails',v:{mountain:2}},{t:'Food & nightlife',v:{city:2}}]},
+  {q:'Travel pace', opts:[{t:'Relaxing',v:{beach:1}},{t:'Active',v:{mountain:1}},{t:'Fast-paced',v:{city:1}}]},
+  {q:'Would you prefer wildlife or architecture?', opts:[{t:'Wildlife',v:{mountain:1}},{t:'Architecture',v:{city:1}},{t:'Marine life',v:{beach:1}}]}
+];
+let quizAnswers = new Array(quizQuestions.length).fill(null);
+
+const qContainer = document.getElementById('qContainer');
+
+function renderQuiz(){
+  qContainer.innerHTML = '';
+  quizQuestions.forEach((qq, idx)=>{
+    const box = document.createElement('div');
+    box.className = 'question';
+    box.innerHTML = `<div style="font-weight:700">Q${idx+1}. ${qq.q}</div>`;
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'options';
+    qq.opts.forEach((opt, oi)=>{
+      const b = document.createElement('button');
+      b.className = 'option';
+      b.textContent = opt.t;
+      b.onclick = ()=> {
+        quizAnswers[idx] = opt.v;
+        // mark active
+        optsWrap.querySelectorAll('.option').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+      };
+      optsWrap.appendChild(b);
+    });
+    box.appendChild(optsWrap);
+    qContainer.appendChild(box);
+  });
+}
+renderQuiz();
+
+function finishQuiz(){
+  // simple scoring: aggregate mood vectors and choose best match by sum of dot product
+  const score = {beach:0, mountain:0, city:0};
+  quizAnswers.forEach(a=>{
+    if(!a) return;
+    if(a.beach) score.beach += a.beach;
+    if(a.mountain) score.mountain += a.mountain;
+    if(a.city) score.city += a.city;
+  });
+  // choose destination by highest commonality with destination.mood
+  function sim(dest){
+    let s = 0;
+    s += score.beach * (dest.mood.beach || 0);
+    s += score.mountain * (dest.mood.mountain || 0);
+    s += score.city * (dest.mood.city || 0);
+    return s;
+  }
+  const ranked = destinations.map(d=>({d, s:sim(d)})).sort((a,b)=>b.s - a.s);
+  const best = ranked[0].s > 0 ? ranked[0].d : destinations[Math.floor(Math.random()*destinations.length)];
+  document.getElementById('quizResultText').textContent = `${best.title} — ${best.desc}`;
+  // animate confetti
+  startConfetti();
+  setTimeout(()=>stopConfetti(), 2500);
+}
+
+/* reset quiz */
+function resetQuiz(){
+  quizAnswers = new Array(quizQuestions.length).fill(null);
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('active'));
+  document.getElementById('quizResultText').textContent = 'Take the quiz to see a recommendation.';
+}
+
+/* quick finish for single-button demo */
+function finishQuizBtn(){
+  finishQuiz();
+}
+
+/* =========================
+   Login modal actions
+   ========================= */
+const modal = document.getElementById('modalBackdrop');
+function openLogin(){
+  modal.style.display = 'grid';
+  modal.setAttribute('aria-hidden','false');
+}
+function closeLogin(){
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+}
+function submitLogin(){
+  const e = document.getElementById('emailInput').value.trim();
+  const n = document.getElementById('nameInput').value.trim();
+  if(!e || !n) return alert('Please enter name and email');
+  currentUser = {email:e,name:n,ts:Date.now()};
+  localStorage.setItem('ta_user', JSON.stringify(currentUser));
+  document.getElementById('loginBtn').textContent = n.split(' ')[0];
+  document.getElementById('loginBtn').classList.remove('btn');
+  document.getElementById('loginBtn').classList.add('ghost');
+  closeLogin();
+  alert('Saved (demo). You can present as logged-in state.');
+}
+
+/* =========================
+   Download demo (single file)
+   ========================= */
+function downloadDemo(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'travel-adventure-explorer.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* =========================
+   Confetti (simple)
+   ========================= */
+const confettiCanvas = document.getElementById('confettiCanvas');
+const ctx = confettiCanvas.getContext('2d');
+let confettiActive = false;
+const confettiParticles = [];
+function resizeCanvas(){ confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function rand(min,max){ return Math.random()*(max-min)+min; }
+function startConfetti(){
+  confettiActive = true;
+  for(let i=0;i<120;i++){
+    confettiParticles.push({
+      x: rand(0,confettiCanvas.width),
+      y: rand(-confettiCanvas.height,0),
+      r: rand(6,10),
+      d: rand(2,6),
+      tilt: rand(-10,10),
+      color: `hsl(${Math.floor(rand(0,360))} 80% 60%)`,
+      tiltAngleIncrement: rand(0.05,0.12),
+      tiltAngle: 0
+    });
+  }
+  requestAnimationFrame(confettiLoop);
+}
+function stopConfetti(){ confettiActive = false; confettiParticles.length = 0; ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height); }
+function confettiLoop(){
+  ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+  for(let p of confettiParticles){
+    p.tiltAngle += p.tiltAngleIncrement;
+    p.y += Math.cos(p.d)+1+p.r/4;
+    p.x += Math.sin(0.01);
+    p.tilt = Math.sin(p.tiltAngle) * 15;
+    ctx.beginPath();
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x + p.tilt, p.y, p.r, p.r*0.6);
+    ctx.closePath();
+  }
+  // remove particles that fall beyond
+  for(let i=confettiParticles.length-1;i>=0;i--){
+    if(confettiParticles[i].y > confettiCanvas.height+50) confettiParticles.splice(i,1);
+  }
+  if(confettiActive || confettiParticles.length) requestAnimationFrame(confettiLoop);
+}
+
+/* =========================
+   Small helpers
+   ========================= */
+function showFeature(k){
+  alert('Feature info: ' + k + '\\n\nExplain during demo: what each team member built.');
+}
+
+/* =========================
+   Accessibility / Keyboard
+   ========================= */
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape') {
+    closeLogin();
+    closeModal('modalBooking');
+  }
+});
+
+// Booking form event listeners
+document.getElementById('checkIn').addEventListener('change', updateBookingSummary);
+document.getElementById('checkOut').addEventListener('change', updateBookingSummary);
+document.getElementById('rooms').addEventListener('change', updateBookingSummary);
+
+/* =========================
+   Initial small animations
+   ========================= */
+setTimeout(()=>{ document.querySelectorAll('header.hero h1, header.hero p.lead').forEach(el=>el.style.opacity=1); }, 400);
+
+</script>
+
+<!-- Booking Modal -->
+<div id="modalBooking" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal booking-modal" role="document">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+            <h3>Book Your Stay</h3>
+            <button class="close-btn" onclick="closeModal('modalBooking')">✕</button>
+        </div>
+        <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" required min="">
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" required min="">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="guests">Guests</label>
+                    <select id="guests" required>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rooms">Rooms</label>
+                    <select id="rooms" required>
+                        <option value="1">1 Room</option>
+                        <option value="2">2 Rooms</option>
+                        <option value="3">3 Rooms</option>
+                    </select>
+                </div>
+            </div>
+            <div class="booking-summary">
+                <div class="price-row">
+                    <span>Rate per night</span>
+                    <span id="ratePerNight">$0</span>
+                </div>
+                <div class="price-row">
+                    <span>Number of nights</span>
+                    <span id="numberOfNights">0</span>
+                </div>
+                <div class="price-row">
+                    <span>Room total</span>
+                    <span id="roomTotal">$0</span>
+                </div>
+                <div class="price-row">
+                    <span>Taxes & fees</span>
+                    <span id="taxesFees">$0</span>
+                </div>
+                <div class="price-row total-row">
+                    <span>Total</span>
+                    <span id="totalPrice">$0</span>
+                </div>
+            </div>
+                        <div class="modal-actions">
+                <button type="button" onclick="closeModal('modalBooking')">Cancel</button>
+                <button type="submit" class="btn-link">Complete Booking</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

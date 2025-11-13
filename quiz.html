@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Travel Quiz - Find Your Perfect Destination</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="hackathon2.css" />
+<style>
+/* Quiz-specific styles */
+.quiz-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.question{background:var(--glass);border-radius:12px;padding:16px;border:1px solid var(--glass-border)}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.option{padding:10px;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer}
+.option:hover{background:rgba(255,255,255,0.02)}
+.option.active{background:var(--accent);color:#111;font-weight:700}
+.result-box{text-align:center;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,107,107,0.06), transparent);border:1px solid rgba(255,107,107,0.08)}
+.confetti-canvas{pointer-events:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:1500;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="hackathin2.html" class="brand">
+      <div class="logo">T</div>
+      <h3>Travel Explorer</h3>
+    </a>
+    <div class="nav-links">
+      <a href="hackathin2.html#destinations">Destinations</a>
+      <a href="hackathin2.html#about">About</a>
+      <a href="#" class="active">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<section id="quiz" aria-labelledby="quizTitle">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="quizTitle">Find Your Perfect Destination</h2>
+    </div>
+    <div class="quiz-grid">
+      <div id="questionContainer"></div>
+      <div class="result-box" id="quizResultBox">
+        <h3 style="margin-bottom:12px">Your Result</h3>
+        <div id="quizResultText" style="color:var(--muted)">Take the quiz to see a recommendation.</div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:16px">
+          <button class="btn" id="finishQuizBtn" onclick="finishQuiz()">See Recommendation</button>
+          <button class="ghost" onclick="resetQuiz()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* =========================
+   QUIZ: questions & algorithm
+   ========================= */
+const quizQuestions = [
+  { q: "What's your ideal vacation pace?", options: ["Relaxed & peaceful", "Balanced mix", "Fast-paced & exciting"] },
+  { q: "Preferred climate?", options: ["Warm & tropical", "Mild & temperate", "Cool & crisp"] },
+  { q: "What interests you most?", options: ["Nature & outdoors", "Culture & history", "Urban exploration"] },
+  { q: "Travel budget level?", options: ["Budget-friendly", "Mid-range", "Luxury"] },
+  { q: "Preferred location type?", options: ["Beach & coast", "Mountains & hills", "City & urban"] }
+];
+
+let quizAnswers = new Array(quizQuestions.length).fill(null);
+
+// Render questions & handle interactions
+function renderQuiz(){
+  const container = document.getElementById('questionContainer');
+  container.innerHTML = quizQuestions.map((q,i) => `
+    <div class="question">
+      <h3>${q.q}</h3>
+      <div class="options">
+        ${q.options.map((opt,j) => `
+          <button class="option ${quizAnswers[i] === j ? 'active' : ''}" 
+            onclick="selectAnswer(${i},${j})">${opt}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  
+  document.getElementById('finishQuizBtn').style.display = 
+    quizAnswers.every(a => a !== null) ? 'block' : 'none';
+}
+
+function selectAnswer(qIndex, optIndex){
+  quizAnswers[qIndex] = optIndex;
+  renderQuiz();
+}
+
+function resetQuiz(){
+  quizAnswers = new Array(quizQuestions.length).fill(null);
+  document.getElementById('quizResultText').style.color = 'var(--muted)';
+  document.getElementById('quizResultText').textContent = 'Take the quiz to see a recommendation.';
+  renderQuiz();
+}
+
+function finishQuiz(){
+  // Simple scoring algorithm
+  const scores = {
+    beach: 0,
+    city: 0,
+    mountain: 0,
+    cultural: 0
+  };
+  
+  // Question 0: Pace
+  if(quizAnswers[0] === 0) scores.beach += 2;
+  else if(quizAnswers[0] === 2) scores.city += 2;
+  
+  // Question 1: Climate
+  if(quizAnswers[1] === 0) scores.beach += 2;
+  else if(quizAnswers[1] === 2) scores.mountain += 2;
+  
+  // Question 2: Interests
+  if(quizAnswers[2] === 0) {
+    scores.beach += 1;
+    scores.mountain += 1;
+  }
+  else if(quizAnswers[2] === 1) scores.cultural += 2;
+  else scores.city += 2;
+  
+  // Find highest scoring category
+  const winner = Object.entries(scores).sort((a,b) => b[1] - a[1])[0][0];
+  
+  // Map to destination
+  const recommendations = {
+    beach: "Bali, Indonesia - Perfect for a relaxing beach getaway with stunning coastlines and peaceful retreats.",
+    city: "Tokyo, Japan - An exciting urban adventure with endless entertainment and modern attractions.",
+    mountain: "Swiss Alps - Breathtaking mountain views and outdoor activities in a crisp, refreshing environment.",
+    cultural: "Kyoto, Japan - Rich in history and cultural experiences, with beautiful temples and traditional arts."
+  };
+  
+  document.getElementById('quizResultText').style.color = 'white';
+  document.getElementById('quizResultText').innerHTML = `
+    <div style="font-size:1.1rem;font-weight:600;margin-bottom:8px">
+      We recommend:
+    </div>
+    <div style="line-height:1.5">
+      ${recommendations[winner]}
+    </div>
+  `;
+}
+
+// Initialize quiz
+renderQuiz();
+</script>
+</body>
+</html>
